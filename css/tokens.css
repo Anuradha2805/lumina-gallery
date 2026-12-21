@@ -1,0 +1,121 @@
+/* ==========================================================================
+   LUMINA GALLERY — Design Tokens & Theme System
+   ========================================================================== */
+
+:root {
+  /* Color Palette — Obsidian Museum (Default Dark) */
+  --bg-canvas: #08080b;
+  --bg-surface: #111116;
+  --bg-elevated: #191921;
+  --bg-card-frame: #131319;
+  --bg-glass: rgba(12, 12, 17, 0.78);
+  --bg-glass-strong: rgba(10, 10, 14, 0.92);
+
+  --text-primary: #f5f2eb;
+  --text-secondary: #aba59b;
+  --text-muted: #726d65;
+  --text-on-accent: #14110b;
+
+  --accent: #e0b56c;
+  --accent-hover: #ecc684;
+  --accent-soft: rgba(224, 181, 108, 0.14);
+  --accent-glow: rgba(224, 181, 108, 0.28);
+
+  --danger: #e56b6f;
+  --success: #70c1b3;
+
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-strong: rgba(255, 255, 255, 0.17);
+  --border-accent: rgba(224, 181, 108, 0.45);
+
+  --shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.35);
+  --shadow-md: 0 14px 36px rgba(0, 0, 0, 0.48);
+  --shadow-lg: 0 28px 70px rgba(0, 0, 0, 0.72);
+
+  --ambient-radial-1: rgba(224, 181, 108, 0.11);
+  --ambient-radial-2: rgba(94, 124, 176, 0.09);
+
+  /* Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+
+  --text-xs: clamp(0.7rem, 0.66rem + 0.15vw, 0.76rem);
+  --text-sm: clamp(0.8125rem, 0.78rem + 0.16vw, 0.88rem);
+  --text-base: clamp(0.94rem, 0.9rem + 0.2vw, 1rem);
+  --text-lg: clamp(1.125rem, 1.05rem + 0.35vw, 1.3rem);
+  --text-xl: clamp(1.45rem, 1.25rem + 0.9vw, 2rem);
+  --text-hero: clamp(2.35rem, 1.6rem + 3.4vw, 4.35rem);
+
+  /* Spacing & Layout */
+  --container-max: 1480px;
+  --gutter: clamp(1rem, 3vw, 2.5rem);
+  --header-height: 72px;
+
+  /* Radii */
+  --radius-xs: 6px;
+  --radius-sm: 10px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
+  --radius-pill: 999px;
+
+  /* Motion */
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.35, 0.64, 1);
+  --dur-fast: 180ms;
+  --dur-base: 340ms;
+  --dur-slow: 560ms;
+
+  /* Z-index layers */
+  --z-sticky: 40;
+  --z-dropdown: 60;
+  --z-lightbox: 100;
+  --z-toast: 140;
+}
+
+[data-theme="light"] {
+  --bg-canvas: #f6f3ec;
+  --bg-surface: #ffffff;
+  --bg-elevated: #ece6da;
+  --bg-card-frame: #ebe5d8;
+  --bg-glass: rgba(246, 243, 236, 0.84);
+  --bg-glass-strong: rgba(250, 248, 243, 0.96);
+
+  --text-primary: #171512;
+  --text-secondary: #575248;
+  --text-muted: #847d70;
+  --text-on-accent: #ffffff;
+
+  --accent: #9f6a1a;
+  --accent-hover: #835510;
+  --accent-soft: rgba(159, 106, 26, 0.11);
+  --accent-glow: rgba(159, 106, 26, 0.22);
+
+  --border-subtle: rgba(23, 21, 18, 0.09);
+  --border-strong: rgba(23, 21, 18, 0.2);
+  --border-accent: rgba(159, 106, 26, 0.45);
+
+  --shadow-sm: 0 4px 16px rgba(24, 20, 14, 0.07);
+  --shadow-md: 0 14px 34px rgba(24, 20, 14, 0.11);
+  --shadow-lg: 0 28px 68px rgba(24, 20, 14, 0.2);
+
+  --ambient-radial-1: rgba(196, 139, 53, 0.12);
+  --ambient-radial-2: rgba(98, 128, 168, 0.08);
+}
+
+/* Reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --dur-fast: 1ms;
+    --dur-base: 1ms;
+    --dur-slow: 1ms;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
