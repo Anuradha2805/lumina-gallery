@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LUMINA — Curated Visual Exhibition &amp; Fine Art Gallery</title>
+  <meta name="description" content="A curated museum-grade visual exhibition featuring fine-art photography, responsive CSS Grid &amp; Masonry layouts, interactive lightbox navigation, and live darkroom optical filters." />
+  <meta property="og:title" content="LUMINA — Curated Visual Exhibition" />
+  <meta property="og:description" content="Interactive fine-art image gallery with Masonry/Grid/Showcase layouts, lightbox navigation, touch swipe, and optical darkroom filters." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="https://anuradha2805.github.io/lumina-gallery/assets/images/01-solstice-pavilion.jpg" />
+  <meta name="theme-color" content="#08080b" />
+
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="css/tokens.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/layout.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/components.css?v=1.0.0" />
+  <link rel="stylesheet" href="css/lightbox.css?v=1.0.0" />
+</head>
+<body>
+  <a href="#main-gallery" class="skip-link">Skip to Exhibition</a>
+
+  <!-- Sticky Frosted Glass Header -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="Lumina Gallery Home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="3" width="18" height="18" rx="4" />
+            <circle cx="12" cy="12" r="4" stroke="#e0b56c" />
+            <circle cx="17.2" cy="6.8" r="1" fill="#e0b56c" stroke="none" />
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Lumina</span>
+          <span class="brand-sub">Exhibition 04 · Archive</span>
+        </span>
+      </a>
+
+      <div class="search-box">
+        <svg class="search-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" />
+        </svg>
+        <input
+          id="searchInput"
+          class="search-input"
+          type="search"
+          placeholder="Search title, place, optics..."
+          aria-label="Search gallery works"
+          autocomplete="off"
+        />
+        <span class="kbd search-kbd" aria-hidden="true">/</span>
+        <button id="searchClear" class="search-clear" type="button" aria-label="Clear search" hidden>
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <div class="header-tools">
+
+        <div class="view-switcher" role="group" aria-label="Gallery layout mode">
+          <button type="button" class="view-btn is-active" data-view-mode="masonry" aria-pressed="true" title="Masonry Flow Layout">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="10" rx="1.5" />
+              <rect x="14" y="3" width="7" height="6" rx="1.5" />
+              <rect x="14" y="12" width="7" height="9" rx="1.5" />
+              <rect x="3" y="16" width="7" height="5" rx="1.5" />
+            </svg>
+            <span>Masonry</span>
+          </button>
+          <button type="button" class="view-btn" data-view-mode="grid" aria-pressed="false" title="Symmetrical Editorial Grid">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+            <span>Grid</span>
+          </button>
+          <button type="button" class="view-btn" data-view-mode="showcase" aria-pressed="false" title="Featured Carousel Showcase">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <rect x="2" y="4" width="20" height="14" rx="2" />
+              <path d="M8 21h8" />
+            </svg>
+            <span>Showcase</span>
+          </button>
+        </div>
+
+        <button id="slideshowStartBtn" type="button" class="pill-btn pill-btn--accent" title="Start Lightbox Slideshow">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <span class="btn-label-hide-sm">Slideshow</span>
+        </button>
+
+        <button id="themeToggle" type="button" class="icon-btn" aria-label="Switch theme" title="Toggle Obsidian / Alabaster Theme">
+          <svg id="themeIconMoon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z" />
+          </svg>
+          <svg id="themeIconSun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+            <circle cx="12" cy="12" r="4" />
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Compact Editorial Hero -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow">
+            <span class="hero-pulse" aria-hidden="true"></span>
+            <span>Curated Visual Salon · 2026</span>
+          </div>
+          <h1 class="hero-title">Light, Form <em>&amp;</em> Silence</h1>
+          <p class="hero-desc">
+            A contemporary visual archive uniting architectural geometry, untamed Nordic and alpine horizons, delicate botanical studies, kinetic light abstracts, and nocturnal street atmospheres.
+          </p>
+        </div>
+
+        <aside class="hero-telemetry" aria-label="Exhibition telemetry">
+          <div class="telemetry-item">
+            <span id="statTotal" class="telemetry-value">15</span>
+            <span class="telemetry-label">Curated Works</span>
+          </div>
+          <div class="telemetry-item">
+            <span id="statVisible" class="telemetry-value">15</span>
+            <span class="telemetry-label">In View</span>
+          </div>
+          <div class="telemetry-item">
+            <span id="statFavorites" class="telemetry-value">00</span>
+            <span class="telemetry-label">Saved</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Category, Optical Filter & Sort Controls -->
+    <section class="controls-section" aria-label="Gallery filters and sorting">
+      <div class="container">
+        <div class="controls-shell">
+          <div class="controls-row">
+            <div id="categoryPills" class="category-pills" role="group" aria-label="Filter by category"></div>
+            <button id="resetFiltersBtn" type="button" class="pill-btn" hidden>
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+                <path d="M3 12a9 9 0 1 0 3-6.7L3 8" /><path d="M3 3v5h5" />
+              </svg>
+              <span>Reset</span>
+            </button>
+          </div>
+
+          <div class="controls-row controls-row--secondary">
+            <div class="optical-group" role="group" aria-label="Darkroom optical filter">
+              <span class="control-label">Optical Look</span>
+              <div id="opticalChips" class="optical-group"></div>
+            </div>
+
+            <div class="sort-wrap">
+              <label for="sortSelect" class="control-label">Order</label>
+              <select id="sortSelect" class="sort-select">
+                <option value="curated">Curated Sequence</option>
+                <option value="newest">Newest First</option>
+                <option value="oldest">Oldest First</option>
+                <option value="title">Title (A–Z)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Gallery Stage -->
+    <section id="main-gallery" class="gallery-section" aria-label="Exhibition Gallery">
+      <div class="container">
+        <div class="gallery-status-bar">
+          <p id="galleryStatusText" class="gallery-status-text">Loading exhibition...</p>
+        </div>
+
+        <!-- Inline Featured Carousel (visible when Showcase layout is active) -->
+        <div id="showcaseStage" class="showcase-stage" hidden>
+          <div class="showcase-viewer">
+            <img id="showcaseImg" class="showcase-img" src="" alt="" />
+            <button id="showcasePrev" type="button" class="showcase-nav-btn showcase-nav-btn--prev" aria-label="Previous featured artwork">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m15 18-6-6 6-6" />
+              </svg>
+            </button>
+            <button id="showcaseNext" type="button" class="showcase-nav-btn showcase-nav-btn--next" aria-label="Next featured artwork">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="m9 18 6-6-6-6" />
+              </svg>
+            </button>
+            <span id="showcaseCounter" class="showcase-counter">01 / 15</span>
+            <button id="showcaseExpand" type="button" class="showcase-expand-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
+              </svg>
+              <span>Lightbox</span>
+            </button>
+          </div>
+
+          <div class="showcase-info">
+            <div>
+              <span id="showcaseCat" class="showcase-cat"></span>
+              <h2 id="showcaseTitle" class="showcase-title"></h2>
+              <p id="showcaseArtist" class="showcase-artist"></p>
+            </div>
+            <p id="showcaseDesc" class="showcase-desc"></p>
+            <div id="showcaseSpecs" class="showcase-specs"></div>
+            <div>
+              <span class="control-label" style="display:block; margin-bottom:0.45rem;">Color Study</span>
+              <div id="showcasePalette" class="palette-row"></div>
+            </div>
+            <div class="showcase-actions">
+              <button id="showcaseFavBtn" type="button" class="pill-btn">Save Favorite</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Masonry / Grid Stage -->
+        <div id="galleryStage" class="gallery-stage" data-view="masonry"></div>
+
+        <!-- Empty Filter State -->
+        <div id="emptyState" class="empty-state" hidden>
+          <div class="empty-state-icon" aria-hidden="true">
+            <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M8 11h6" />
+            </svg>
+          </div>
+          <h2>No Matching Exhibition Works</h2>
+          <p>Try clearing your search query or switching to another category to explore the full archive.</p>
+          <button id="emptyResetBtn" type="button" class="pill-btn pill-btn--solid">Show All Works</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p class="footer-copy">LUMINA Curated Exhibition · Crafted with Semantic HTML, Modern CSS &amp; Vanilla ES Modules.</p>
+      <div class="footer-keys" aria-label="Keyboard shortcuts">
+        <span><span class="kbd">/</span> Search</span>
+        <span><span class="kbd">&larr;</span> <span class="kbd">&rarr;</span> Navigate</span>
+        <span><span class="kbd">Space</span> Slideshow</span>
+        <span><span class="kbd">I</span> Info &amp; Studio</span>
+        <span><span class="kbd">Esc</span> Close</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Interactive Lightbox Modal -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="lbHeaderTitle">
+    <div class="lb-progress-track" aria-hidden="true">
+      <div id="lbProgressFill" class="lb-progress-fill"></div>
+    </div>
+
+    <header class="lb-header">
+      <div class="lb-counter-group">
+        <span id="lbCounter" class="lb-counter">01 / 15</span>
+        <h2 id="lbHeaderTitle" class="lb-header-title">Artwork Title</h2>
+      </div>
+
+      <div class="lb-toolbar">
+        <button id="lbPlayBtn" type="button" class="lb-tool-btn" aria-pressed="false" title="Toggle Slideshow (Space)">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path d="M8 5.14v14l11-7-11-7z" />
+          </svg>
+          <span class="lb-tool-label">Auto</span>
+        </button>
+
+        <button id="lbZoomBtn" type="button" class="lb-tool-btn" aria-pressed="false" title="Toggle 2.15x Zoom (+ / -)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8" /><path d="m21 21-4.3-4.3" /><path d="M11 8v6M8 11h6" />
+          </svg>
+          <span class="lb-tool-label">Zoom</span>
+        </button>
+
+        <button id="lbFavBtn" type="button" class="lb-tool-btn lb-tool-btn--fav" aria-pressed="false" title="Favorite Artwork (F)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z" />
+          </svg>
+        </button>
+
+        <button id="lbShareBtn" type="button" class="lb-tool-btn" title="Copy Direct Artwork Link">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+          </svg>
+        </button>
+
+        <a id="lbDownloadBtn" class="lb-tool-btn" href="#" download title="Download Artwork">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+            <polyline points="7 10 12 15 17 10" />
+            <line x1="12" y1="15" x2="12" y2="3" />
+          </svg>
+        </a>
+
+        <button id="lbInfoBtn" type="button" class="lb-tool-btn" aria-pressed="false" title="Toggle Info & Darkroom Studio (I)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="10" /><path d="M12 16v-4" /><path d="M12 8h.01" />
+          </svg>
+          <span class="lb-tool-label">Info</span>
+        </button>
+
+        <button id="lbClose" type="button" class="lb-tool-btn lb-tool-btn--close" aria-label="Close lightbox (Esc)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6 6 18M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="lb-body">
+      <div id="lbStage" class="lb-stage">
+        <button id="lbPrev" type="button" class="lb-nav lb-nav--prev" aria-label="Previous artwork">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m15 18-6-6 6-6" />
+          </svg>
+        </button>
+
+        <div class="lb-media-frame">
+          <img id="lbImage" class="lb-image" src="" alt="" />
+        </div>
+
+        <button id="lbNext" type="button" class="lb-nav lb-nav--next" aria-label="Next artwork">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m9 18 6-6-6-6" />
+          </svg>
+        </button>
+      </div>
+
+      <aside class="lb-panel" aria-label="Artwork Details and Darkroom Studio">
+        <div>
+          <span id="lbPanelCat" class="lb-panel-cat">Category</span>
+          <h3 id="lbPanelTitle" class="lb-panel-title">Title</h3>
+          <p id="lbPanelArtist" class="lb-panel-artist">Artist</p>
+        </div>
+
+        <p id="lbPanelDesc" class="lb-panel-desc"></p>
+
+        <div id="lbExifGrid" class="lb-exif-grid"></div>
+
+        <div class="lb-studio-box">
+          <div class="lb-studio-head">
+            <h3>Darkroom Tone Studio</h3>
+            <button id="lbStudioReset" type="button" class="lb-studio-reset">Reset</button>
+          </div>
+
+          <div class="lb-slider-row">
+            <div class="lb-slider-label">
+              <label for="sliderBrightness">Exposure / Brightness</label>
+              <span id="valBrightness">100%</span>
+            </div>
+            <input id="sliderBrightness" class="lb-slider" type="range" min="60" max="145" value="100" />
+          </div>
+
+          <div class="lb-slider-row">
+            <div class="lb-slider-label">
+              <label for="sliderContrast">Contrast</label>
+              <span id="valContrast">100%</span>
+            </div>
+            <input id="sliderContrast" class="lb-slider" type="range" min="70" max="160" value="100" />
+          </div>
+
+          <div class="lb-slider-row">
+            <div class="lb-slider-label">
+              <label for="sliderSaturate">Saturation</label>
+              <span id="valSaturate">100%</span>
+            </div>
+            <input id="sliderSaturate" class="lb-slider" type="range" min="0" max="180" value="100" />
+          </div>
+
+          <div class="lb-slider-row">
+            <div class="lb-slider-label">
+              <label for="sliderSepia">Warmth / Sepia</label>
+              <span id="valSepia">0%</span>
+            </div>
+            <input id="sliderSepia" class="lb-slider" type="range" min="0" max="80" value="0" />
+          </div>
+        </div>
+
+        <div id="lbTags" class="lb-tags"></div>
+      </aside>
+    </div>
+
+    <footer class="lb-footer">
+      <div id="lbFilmstrip" class="lb-filmstrip" role="region" aria-label="Gallery filmstrip navigation"></div>
+    </footer>
+  </div>
+
+  <!-- Toast Feedback Stack -->
+  <div id="toastStack" class="toast-stack" aria-live="polite"></div>
+
+  <script type="module" src="js/app.js?v=1.0.0"></script>
+</body>
+</html>
